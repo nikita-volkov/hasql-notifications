@@ -85,7 +85,7 @@ notify ::
   PgIdentifier ->
   -- | Payload to be sent with the notification
   Text ->
-  IO (Either Errors.SessionError ())
+  IO (Either Errors.UseError ())
 notify con channel mesg =
   Connection.use con $ Session.script $ mconcat $
     ["NOTIFY ", fromPgIdentifier channel, ", '", mesg, "'"]
